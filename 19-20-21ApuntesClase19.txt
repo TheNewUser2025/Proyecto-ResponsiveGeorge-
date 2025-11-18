@@ -1,0 +1,277 @@
+Pseudo Elemento --> Es creado por CSS --> son elementos inline
+Se ubican antes o después del contenido 
+:: before
+:: after
+
+<elemento> <pseduo-elemento> CONTENIDO <pseduo-elemento> </elemento>
+
+Propiedad OBLIGATORIA --> content
+
+CSS
+
+hl::after{
+content: "+";
+}
+
+---
+
+FORMULARIOS
+
+Servidor --> recibir y responder peticiones
+
+Protocolo de red | el cliente puede ser el navegador, pero no es el único.
+cliente --> envia peticiones --> Servidor
+servidor --> respuestas --> cliente
+
+*Navegadores | son un tipo de cliente en el contexto de Internet-Protocolo de red / amigables con el usuario por ser gráficos | intermediarios en las peticiones del usuario final (yo) y el servidor. 
+
+cURL es una herramienta de línea de comandos y biblioteca de software de código abierto para transferir datos hacia o desde un servidor usando diversos protocolos. Su nombre significa "Client URL" (Cliente para URL) y se utiliza comúnmente por desarrolladores y administradores de sistemas para interactuar con APIs, descargar archivos y automatizar tareas.
+
+
+
+
+
+PETICIÓN HTTP
+
+URL --> uniform resource locator | dirección que nos indica donde se encuentra algo en Internet
+https: //daniela.com/contacto
+
+Protocolo URL 
+
+protocolo (squema) -->http/https |la (s) es security --> los datos viajan encriptados
+
+host (¿dónde está?) --> daniela.com (IP) 
+proveedor de hosting -->
+
+path (ruta) --> /contacto | / | /css/estilo.css
+
+---
+
+HEADERS --> cabeceras --> información sobre la petición 
+
+----
+
+MÉTODO ---> verbo que informa al servidor las "intenciones" de la petición 
+
+GET  ---> Es una petición para -> consumir/leer un recurso
+POST ---> Es una petición para -> crear un recurso
+PUT  --> Es una petición para -> actualizar un recurso / machaca el recurso y actualiza
+PATCH --> Es una petición para -> actualizar un recurso / realiza solo los cambios sin machacar el recurso y lo actualiza
+DELETE --> Es una petición para -> eliminar un recurso
+
+Operaciones que se manejan en un sistema --> CRUD -> Create Read Update Delete
+
+--
+
+RESPUESTA
+
+CONTENIDO  ---> 101010101010 -> hypertext (información/data)
+
+HEADERS --> Cabeceras --> información sobre la respuesta
+
+content-type --> le indica al cliente el formato del contenido --> text/html | text/css | image/jpeg
+
+STATUS ---> le indica al cliente qué ha pasado --> es un código que tiene una clasificación para representar
+respuestas/ estado de la petición
+
+http response status codes / documentación
+
+100 ---> informativos
+----
+200 ---> ok | representa el ok -- está asociedo al método GET 
+201 --- > created 
+204 --> no content 
+---
+300 --> redirecciones 
+301 / 302 --> temporales / permanentes
+304 ---> found 
+-----
+400 --> errores de petición
+400 --> bad request 
+401 --> unanthorized
+403 --> forbidden
+404 --> not found
+----
+500 --> errores en el servidor 
+
+-----
+
+FORMULARIOS ---> form (elemento bloque) --> es una petición  / Method | Action --> URL 
+
+content-type ---> application/x-www-form-urlencoded
+
+nombre=Joaquin&edad=45
+
+
+input ---> elemento inline--> para que el usuario introduzca información 
+
+inputs que son estilizables (aplicación de CSS)
+- text y sus variantes
+- button
+
+input --> pseudo selector --> focus-visible | modificar los colores del input  que por defecto muestra el navegador 
+
+Los inputs NO HEREDAN los valores de tipografía, si se quiere estilizar la tipografía del input 
+se debe aplicar directamente al input en el css
+
+Atributos
+type ---> tipo de input --> método de introducción de datos 
+name-- > nombre del campo a enviar
+placeholder --> texto informativo
+value --> valor predeterminado
+submit --> para enviar el formulario /comportamiento de botón / texto 
+*el atributo submit requiere value para asignar nombre, la propiedad name no funciona para éste 
+
+<button>Ingresar</button>--> inline / funciona por defecto la acción Enviar títpica de los botones
+
+----
+selector de elementos a partir de atributos --> [atributo]
+
+selector [atributo]
+selector [atributo="valor"]
+
+---
+
+petición/respuesta
+
+
+
+
+URL + query string --> ?a=123&b=blablabla---> GET
+
+petición GET ---> no tiene  la posibilidad de enviar información adicional ( cuerpo de la petición)
+
+
+Utilizar el método petición POST -> para enviar peticiones con información sensible/confidencial para que esta
+viaje tras cámara, no se refleje en la URL del navegador.
+
+NUNCA DILIGENCIES UN FORMULARIO SINO TIENE UN CERTIFICADO SSL --> http(s)
+
+----
+
+variantes de type TEXT --> number, url, email, date 
+
+-----
+controles para los input
+
+selección única ---> radio
+
+label --> un elemento inline para añadir un texto (etiqueta) a un input
+
+atributo --> checked --> input esté seleccionado | permite dejar preseleccionada la opción en el formulario
+
+---
+selección múltiple ---> checkbox
+--
+opciones ---> select --> option 
+
+--
+hidden --> oculta un input de cara al usuario para capurar información sin autorización del usuario
+En Europa no está permitido hacerlo, si se va a hacer debe ser con el consentimiento del usuario, 
+es decir que se le notifica y se da la opción de aceptar o rechazar. 
+Ejempplo: capturar información de localización del usuario para saber de qué país contesta el formulario.
+
+<input type="hidden" name="location" value="1">
+Parametriza previamente en una tabla que significa 1 = IP + España
+
+accent-color - propiedad del input / para cambiar color en los inputs
+
+--
+
+la terminal en Windows -- Power Shell / git bush
+
+---
+
+sistema de ventanas --> windows macos | funciona encima del sistema operativo
+sistema operativo --> gestión de perifericos, sistemas de ficheros, memoria, etc. 
+
+Interactuar con el sistema operativo a través de CLI
+CLI --> Command line interface --> interface de línea de comandos (powershell,git bash, terminal (la de mac))
+
+Lo que se escribe en CLI son comandos
+comando --> ejecutar un programa 
+comando clear -- limpia la terminal 
+cd --> chage directory
+~  -->  directorio raiz del ordenador
+ls -->  list files/ directories
+ls -a 
+../ --> salir de la carpeta en la que estoy
+git init ---> crear un repositorio VACIO en el directorio
+
+--
+
+GIT ---> sistema de control de versiones
+
+Permite crear versiones --- bajo el modelo de puntos de control de mi proyecto sin afectar la ùltima versiòn
+
+GIT --> branches (ramas)
+repositorio de código ---> directorio gestionado por GIT
+
+
+TAB --> me ayuda a autocompletar
+Los nombres de ficheros/carpetas deben ser iguales a como les hayas guardado normalmente, si usan minusculas o mayusculas respetad esto 
+
+
+
+git stages)
+1) staging --> un fichero está gestionado por GIT (detectar los cambios que hagamos)
+2) commit --> un fichero está guardado en GIT como un punto de control 
+
+.gitignore --> le indica a GIT los ficheros/directorios que debe ignorar
+
+git add NOMBRE_DEL_FICHERO --> añade al fichero staging
+
+git status --> para conocer el estado del proyecto | qué archivos está identificando
+
+git add . --> añadir TODO al stating
+
+git commit --->  -m "descripción bla bla bla del commit"
+
+git log --> muestra el historial de versiones | primero muestra la última actualización
+
+git checkout ALGO -> cambia el estado del repositorio, depende de lo que digamos después de checkout
+
+BRANCES (RAMAS) --> líneas de tiempo paralelas dentro del proyecto
+git branch --> lista de las ramas del proyecto
+git branch NOMBRE_RAMA ---> Crear una rama nueva
+git checkout NOMBRE_RAMA -- > Para cambiarme a otra rama
+
+----
+merge ---> unimos dos o más ramas
+Antes de unir ramas, debo asegurarme de estar en la rama destino, donde quiero que lleguen los cambios
+
+git merge --- comando para unir ramas
+
+--
+git pull --> descarga los últimos cambios del repo remoto
+
+git push --> sube los últimos cambios del repo local al remoto
+
+git remote add NOMBRE URL 
+
+git remote add origin https://github.com/TheNewUser2025/clase-git-17Nov2025.git
+
+git push -u REMOTO RAMA_LOCAL
+
+-u --> upstream (solo la primera vez) 
+
+---
+
+joaquinmendoza.net
+
+
+--- 
+CONCEPTOS-VOCABULARIO-LEXICO 
+
+*API REST 
+*Base de datos
+*Backend
+*Frontend
+*Servidor
+*Sistema(s)
+*Sistema informático 
+*Hypertext Transfer Protocol (HTTP)
+*Protocolo de red (cliente / servidor)
+*Navegadores
+
+---
